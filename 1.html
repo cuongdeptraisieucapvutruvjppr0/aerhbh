@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô Phỏng Gan Đơn Giản & Responsive</title>
+
+    <style>
+        /* CSS MẶC ĐỊNH (Áp dụng cho desktop và tất cả kích thước màn hình) */
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Dùng min-height thay vì height để nội dung không bị cắt */
+            margin: 0;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .liver-container {
+            display: flex; /* Sắp xếp các thùy cạnh nhau trên desktop */
+            width: 500px;
+            max-width: 90%;
+            background-color: #eee;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .liver-lobe {
+            color: white;
+            padding: 20px 10px;
+            margin: 5px;
+            background-color: #8b4513; /* Màu nâu đỏ đặc trưng của gan */
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2); 
+            transition: all 0.3s ease; /* Thêm chuyển đổi để thấy rõ sự thay đổi */
+        }
+
+        /* Định hình cho Thùy Phải (lớn hơn và tròn hơn) */
+        .right-lobe {
+            width: 200px;
+            height: 150px;
+            /* Tạo hình dạng không đều, giống thùy phải */
+            border-top-left-radius: 70% 50%;
+            border-bottom-right-radius: 80% 60%;
+            flex-grow: 1.5; /* Cho phép nó lớn hơn thùy trái */
+            /* Dịch chuyển nhẹ sang bên phải */
+            transform: translateX(10px); 
+        }
+
+        /* Định hình cho Thùy Trái (nhỏ hơn và dài hơn) */
+        .left-lobe {
+            width: 120px;
+            height: 100px;
+            /* Tạo hình dạng nhỏ hơn, hơi thuôn dài */
+            border-top-right-radius: 70% 50%;
+            border-bottom-left-radius: 50% 70%;
+            flex-grow: 1; 
+            /* Dịch chuyển nhẹ để khớp với thùy phải */
+            transform: translateX(-10px) translateY(20px);
+        }
+
+
+        /* --- PHẦN BÀI TẬP RESPONSIVE DESIGN --- */
+        /* BƯỚC 5: Viết Media Query ĐẦU TIÊN (Ví dụ: cho màn hình cỡ Tablet) */
+        /* Áp dụng khi chiều rộng màn hình TỐI ĐA là 768px */
+        @media screen and (max-width: 768px) {
+            .liver-container {
+                /* Thay đổi bố cục: Chuyển từ sắp xếp cạnh nhau sang xếp chồng */
+                flex-direction: column;
+                width: 80%; /* Chiếm nhiều không gian hơn trên màn hình tablet */
+            }
+
+            .right-lobe, .left-lobe {
+                width: 100%; /* Chiếm toàn bộ chiều rộng của container */
+                height: auto;
+                margin: 10px 0; /* Tăng khoảng cách giữa các thùy */
+                /* Đưa về hình dạng khối đơn giản hơn */
+                border-radius: 15px; 
+                transform: none; /* Bỏ các phép biến đổi dịch chuyển */
+            }
+        }
+
+        /* BƯỚC 7: Viết Media Query THỨ HAI (Ví dụ: cho màn hình cỡ Mobile) */
+        /* Áp dụng khi chiều rộng màn hình TỐI ĐA là 480px */
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .liver-container {
+                width: 95%; /* Chiếm gần hết chiều rộng màn hình mobile */
+                padding: 10px;
+            }
+            
+            .liver-lobe {
+                padding: 15px;
+                font-size: 14px; /* Giảm kích thước chữ */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Mô Phỏng Cơ Quan Gan</h1>
+    <div class="liver-container">
+        <div class="liver-lobe right-lobe">Thùy Phải (Right Lobe)</div>
+        <div class="liver-lobe left-lobe">Thùy Trái (Left Lobe)</div>
+    </div>
+    <p>Hãy thay đổi kích thước cửa sổ trình duyệt để xem các Media Query hoạt động!</p>
+</body>
+</html>
